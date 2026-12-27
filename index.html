@@ -68,7 +68,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
 #a button.small{width:auto!important;min-height:42px!important;padding:10px 14px!important;border-radius:999px!important;font-size:12px!important}
 #a .sole{position:static!important;z-index:1;top:auto!important;right:auto!important;width:42px!important;height:42px!important;padding:0!important;margin:0!important;border-radius:50%!important;flex:0 0 42px!important}
 .flight-deck .deck-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
-.flight-deck .deck-brand{font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--cyan)}
+.flight-deck .deck-brand{font-size:11px;font-weight:800;letter-spacing:.2em;line-height:1.05;white-space:pre-line;color:var(--cyan)}
 .flight-deck .hero-panel{position:relative;overflow:hidden;border:1px solid #34546c;border-radius:22px;background:linear-gradient(135deg,#142c41f2,#0b1a2af2);box-shadow:0 20px 55px #0007;padding:clamp(16px,3vw,26px);margin-bottom:18px}
 .flight-deck .hero-panel:after{content:"";position:absolute;right:-70px;top:-90px;width:240px;height:240px;border:1px solid #53d9ee30;border-radius:50%;box-shadow:0 0 0 22px #53d9ee0a,0 0 0 46px #53d9ee08;pointer-events:none}
 .flight-deck .hero-kicker{font-size:10px;letter-spacing:.24em;font-weight:800;color:var(--mint);margin-bottom:8px}
@@ -161,7 +161,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
     const footer = nodes.find(n => n.tagName === "FOOTER");
     root.replaceChildren();
     const top = make("div","deck-top");
-    top.append(make("div","deck-brand","ALEX FLIGHT TRAINING"));
+    const brand = make("div","deck-brand","ALEX\\nFLIGHT\\nTRAINING"); top.append(brand);
     if (did) { did.textContent = "📘 DIDATTICA"; top.append(did); }
     root.append(top);
     const hero = make("section","hero-panel");
