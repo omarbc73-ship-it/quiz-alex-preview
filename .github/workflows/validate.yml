@@ -1,0 +1,40 @@
+name: Validate Quiz Alex
+
+on:
+  push:
+    branches:
+      - quiz-alex-pro-cockpit
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check progress.js
+          node --check sw.js
+          node --check scripts/validate.js
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const html = fs.readFileSync("index.html", "utf8");
+          const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+            .map(match => match[1])
+            .filter(source => source.trim().length);
+          if (!scripts.length) throw new Error("No inline JavaScript found.");
+          scripts.forEach((source, index) => {
+            fs.writeFileSync(".inline-check-" + index + ".js", source);
+          });
+          console.log("Extracted " + scripts.length + " inline script(s).");
+          NODE
+          for file in .inline-check-*.js; do node --check "$file"; done
+      - name: Validate question bank
+        run: node scripts/validate.js
