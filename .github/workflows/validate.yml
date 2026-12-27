@@ -3,6 +3,7 @@ name: Validate Quiz Alex
 on:
   push:
     branches:
+      - main
       - quiz-alex-pro-cockpit
   pull_request:
     branches:
