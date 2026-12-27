@@ -52,3 +52,171 @@ function tema(){document.body.classList.toggle("notte",!!notte)}
 const oh=home;home=function(){oh();tema();const v=a.querySelector("h1").nextElementSibling;v.replaceWith(cab(true));const b=el("button",notte?"☀️":"🌙");b.className="sole";b.setAttribute("aria-label",notte?"Modalità giorno":"Modalità notte");b.onclick=()=>{notte=1-notte;try{localStorage.setItem("notte",notte)}catch(e){}home()};const f=el("footer");[["Come si gioca","Qualifiche GP: 50 domande Vero o Falso in 35 minuti; al 5° errore sei fuori gara. Prove libere e materie: senza limite di errori. Didattica: ripasso con spiegazioni. Esami di Stato: tracce e timer di 6 ore."],["","App di studio per la maturità 2027, non ufficiale. Verifica le risposte sui libri e con i professori."],["","Buon volo, comandante Alex, e in bocca al lupo!"],["","Versione cockpit 6 · 2026"]].forEach(([tt,x])=>{if(tt)el("strong",tt,f);el("p",x,f)})};
 const oa2=ask;ask=function(){oa2();if(i<s.length){a.prepend(cab(false));window.scrollTo(0,0)}};
 home()</script><script src="./progress.js"></script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')</script>
+<style id="quiz-alex-flightdeck-v2">
+:root{color-scheme:dark;--bg:#07111d;--panel:#101f30;--panel2:#15283a;--line:#29445b;--cyan:#53d9ee;--mint:#75f0bd;--amber:#ffc76b;--ink:#edf7ff;--muted:#9bb0c2}
+html,body{min-height:100%;background:#07111d!important;color:var(--ink)!important}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;max-width:100%!important;padding:22px 16px 36px!important;background:radial-gradient(ellipse at 50% -12%,#17405b 0,transparent 42%),linear-gradient(180deg,#081522 0%,#07111d 70%)!important}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(83,217,238,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(83,217,238,.12) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+#a{position:relative;z-index:1;width:min(100%,920px)!important;max-width:920px!important;margin:0 auto!important}
+#a h1{font-size:clamp(25px,5vw,38px)!important;line-height:1.08!important;letter-spacing:.055em!important;color:#f3fbff!important;border:0!important;margin:8px 0 10px!important;padding:0!important}
+#a h2{font-size:clamp(19px,4vw,25px)!important;line-height:1.42!important;color:#f2f9ff!important;background:#122438!important;border:1px solid #34516a!important;border-left:4px solid var(--cyan)!important;border-radius:15px!important;box-shadow:0 12px 30px #0005!important;padding:20px!important}
+#a p{color:#c1d2df;line-height:1.65}
+#a button{font:600 15px/1.25 inherit!important;font-family:inherit!important;letter-spacing:.035em!important;text-transform:uppercase!important;color:#eaf7ff!important;background:linear-gradient(145deg,#183149,#102236)!important;border:1px solid #35536d!important;border-radius:13px!important;box-shadow:0 5px 14px #0003,inset 0 1px #ffffff0d!important;padding:15px 16px!important;min-height:54px!important;margin:0!important;width:100%!important;cursor:pointer!important;transition:transform .16s,border-color .16s,background .16s!important}
+#a button:hover{border-color:var(--cyan)!important;background:linear-gradient(145deg,#20435b,#142a40)!important;transform:translateY(-1px)}
+#a button:focus-visible{outline:3px solid var(--mint)!important;outline-offset:3px}
+#a button.small{width:auto!important;min-height:42px!important;padding:10px 14px!important;border-radius:999px!important;font-size:12px!important}
+#a .sole{position:fixed!important;z-index:5;top:12px!important;right:12px!important;width:42px!important;height:42px!important;padding:0!important;border-radius:50%!important}
+.flight-deck .deck-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+.flight-deck .deck-brand{font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--cyan)}
+.flight-deck .hero-panel{position:relative;overflow:hidden;border:1px solid #34546c;border-radius:22px;background:linear-gradient(135deg,#142c41f2,#0b1a2af2);box-shadow:0 20px 55px #0007;padding:clamp(16px,3vw,26px);margin-bottom:18px}
+.flight-deck .hero-panel:after{content:"";position:absolute;right:-70px;top:-90px;width:240px;height:240px;border:1px solid #53d9ee30;border-radius:50%;box-shadow:0 0 0 22px #53d9ee0a,0 0 0 46px #53d9ee08;pointer-events:none}
+.flight-deck .hero-kicker{font-size:10px;letter-spacing:.24em;font-weight:800;color:var(--mint);margin-bottom:8px}
+.flight-deck .hero-panel h1{max-width:600px}
+.flight-deck .hero-sub{font-size:13px;color:#a9c0d2;max-width:540px;margin:0 0 16px}
+.flight-deck .cockpit-art{position:relative;z-index:1;margin:8px auto 0;max-width:640px}
+.flight-deck .cockpit-art svg{width:100%!important;height:auto!important;max-height:320px;object-fit:contain;filter:drop-shadow(0 12px 24px #0008)}
+.flight-deck .flight-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 20px}
+.flight-deck .metric{border:1px solid #29485e;background:#0a1928;border-radius:12px;padding:11px 9px;text-align:center}
+.flight-deck .metric strong{display:block;color:var(--mint);font-size:clamp(17px,3vw,22px);font-variant-numeric:tabular-nums}
+.flight-deck .metric span{display:block;color:#8fa9bd;font-size:9px;letter-spacing:.12em;margin-top:4px}
+.flight-deck .section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:22px 2px 10px}
+.flight-deck .section-head strong{font-size:12px;letter-spacing:.17em;color:#d7e9f5}
+.flight-deck .section-head span{font-size:10px;color:#819caf}
+.flight-deck .mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.flight-deck .mode-card{position:relative;min-height:112px!important;text-align:left!important;display:flex;flex-direction:column;justify-content:center;gap:9px;padding:18px!important;white-space:normal}
+.flight-deck .mode-card:before{font-size:23px;line-height:1}
+.flight-deck .mode-card.qualify:before{content:"◉";color:var(--amber)}
+.flight-deck .mode-card.practice:before{content:"⌁";color:var(--cyan)}
+.flight-deck .mode-card span{font-size:10px;line-height:1.4;color:#9fb5c6;font-weight:500;text-transform:none;letter-spacing:0}
+.flight-deck .mode-card.qualify{border-color:#8b6a3e!important;background:linear-gradient(145deg,#392b1c,#15283a)!important}
+.flight-deck .mode-card.practice{border-color:#2b7280!important;background:linear-gradient(145deg,#123b48,#12283a)!important}
+.flight-deck .subject-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.flight-deck .subject-card{position:relative;text-align:left!important;min-height:90px!important;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:14px 12px!important;white-space:normal;text-transform:none!important}
+.flight-deck .subject-card:before{content:attr(data-symbol);font-size:19px;color:var(--cyan);line-height:1}
+.flight-deck .subject-card:after{content:"50 DOMANDE";font-size:9px;color:#819caf;letter-spacing:.12em}
+.flight-deck .support-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.flight-deck .support-card{min-height:62px!important;text-align:left!important}
+.flight-deck .support-card.gp2{border-color:#527e8b!important}
+.flight-deck .support-card.stats{border-color:#3e806c!important}
+.flight-deck .support-card.review{border-color:#8b6a3e!important}
+.flight-deck footer{margin-top:24px!important;padding:16px!important;border:1px solid #233c51!important;border-radius:15px!important;background:#0b1a29!important;color:#91a9bb!important;text-align:left!important;font-size:12px!important}
+.flight-deck footer strong{color:#cfe6f4!important;font-size:11px;letter-spacing:.12em}
+.flight-deck footer p{font-size:11px!important;margin:7px 0!important;color:#91a9bb!important}
+.quiz-screen>p:first-child{font-size:11px!important;letter-spacing:.15em;color:var(--mint)!important;text-transform:uppercase;margin:0 0 12px}
+.quiz-screen .question-panel{min-height:160px;display:flex;align-items:center}
+.quiz-screen .answer-true,.quiz-screen .answer-false{width:calc(50% - 6px)!important;display:inline-block!important;margin:14px 8px 8px 0!important;min-height:68px!important;font-size:18px!important;letter-spacing:.12em!important}
+.quiz-screen .answer-true{background:linear-gradient(145deg,#14563e,#10372f)!important;border-color:#48b98b!important;color:#baffdf!important}
+.quiz-screen .answer-false{background:linear-gradient(145deg,#63302c,#351c25)!important;border-color:#c56d69!important;color:#ffd1ce!important}
+.quiz-screen .back-button{margin-top:12px!important;background:#111e2b!important;color:#a9bdcc!important}
+.feedback-screen .stop{border:1px solid #9d7541!important;background:linear-gradient(145deg,#302719,#101e2b)!important;border-radius:18px!important;padding:20px!important}
+.feedback-screen .stop h2{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;color:var(--amber)!important}
+.feedback-screen .flag{height:8px!important;border-radius:8px!important;margin:0 0 18px!important}
+.result-screen>h2{border-left-color:var(--mint)!important}
+#a details{background:#102235!important;border:1px solid #2b475e!important;border-radius:13px!important;padding:14px!important;margin:12px 0!important}
+#a details summary{color:var(--cyan)!important;font-weight:700;cursor:pointer}
+#a a{color:var(--cyan)!important}
+@media(max-width:680px){
+ body{padding:14px 12px 28px!important}
+ .flight-deck .subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .flight-deck .mode-card{min-height:104px!important}
+ .flight-deck .hero-panel{border-radius:17px}
+}
+@media(max-width:390px){
+ .flight-deck .flight-metrics{gap:6px}
+ .flight-deck .metric{padding:9px 5px}
+ .flight-deck .metric span{font-size:8px}
+ .flight-deck .subject-card{min-height:84px!important;padding:12px 10px!important;font-size:13px!important}
+ .quiz-screen .answer-true,.quiz-screen .answer-false{width:100%!important;margin:8px 0!important}
+}
+</style>
+<script id="quiz-alex-flightdeck-v2-js">
+(() => {
+  const root = document.getElementById("a");
+  if (!root) return;
+  const make = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  };
+  function decorateHome() {
+    root.classList.remove("quiz-screen","feedback-screen","result-screen");
+    root.classList.add("flight-deck");
+    const nodes = [...root.children];
+    const buttons = nodes.filter(n => n.tagName === "BUTTON");
+    const did = buttons.find(b => b.textContent.includes("DIDATTICA"));
+    const qualify = buttons.find(b => b.textContent.toLowerCase().includes("qualifiche"));
+    const practice = buttons.find(b => b.textContent.toLowerCase().includes("prove libere"));
+    const second = buttons.find(b => b.textContent.toLowerCase().includes("secondo gp"));
+    const exams = buttons.find(b => b.textContent.toLowerCase().includes("esami di stato"));
+    const stats = buttons.find(b => b.textContent.toLowerCase().includes("statistiche"));
+    const review = buttons.find(b => b.textContent.toLowerCase().includes("ripasso errori"));
+    const used = new Set([did,qualify,practice,second,exams,stats,review].filter(Boolean));
+    const subjects = buttons.filter(b => !used.has(b));
+    const title = nodes.find(n => n.tagName === "H1");
+    const art = title && title.nextElementSibling;
+    const footer = nodes.find(n => n.tagName === "FOOTER");
+    root.replaceChildren();
+    const top = make("div","deck-top");
+    top.append(make("div","deck-brand","ALEX FLIGHT TRAINING"));
+    if (did) { did.textContent = "📘 DIDATTICA"; top.append(did); }
+    root.append(top);
+    const hero = make("section","hero-panel");
+    hero.append(make("div","hero-kicker","FLIGHT DECK  ·  MATURITÀ 2027"));
+    if (title) { title.textContent = "COCKPIT MATURITÀ"; hero.append(title); }
+    hero.append(make("p","hero-sub","Preparazione aeronautica. Allenati, misura i progressi e conquista il tuo prossimo traguardo."));
+    if (art) { art.className = "cockpit-art"; hero.append(art); }
+    const metrics = make("div","flight-metrics");
+    [["400","DOMANDE"],["8","MATERIE"],["35′","SIMULAZIONE GP"]].forEach(([v,l])=>{
+      const m=make("div","metric");m.append(make("strong","",v),make("span","",l));metrics.append(m);
+    });
+    hero.append(metrics);root.append(hero);
+    const modes = make("section","");
+    const mh=make("div","section-head");mh.append(make("strong","","MODALITÀ DI VOLO"),make("span","","ALLENAMENTO E SIMULAZIONE"));modes.append(mh);
+    const mg=make("div","mode-grid");
+    if (qualify) { qualify.className="mode-card qualify"; qualify.textContent="QUALIFICHE GP"; qualify.append(make("span","","50 domande · 35 minuti · 5 errori")); mg.append(qualify); }
+    if (practice) { practice.className="mode-card practice"; practice.textContent="PROVE LIBERE"; practice.append(make("span","","Vero/Falso · allenamento senza limite")); mg.append(practice); }
+    modes.append(mg);root.append(modes);
+    const subs=make("section","");
+    const sh=make("div","section-head");sh.append(make("strong","","CENTRO MATERIE"),make("span","","8 MODULI"));subs.append(sh);
+    const sg=make("div","subject-grid");
+    const symbols=["⌖","✈","ϟ","§","A","▤","∑","◉"];
+    subjects.forEach((b,i)=>{b.className="subject-card";b.dataset.symbol=symbols[i]||"✧";sg.append(b);});
+    subs.append(sg);root.append(subs);
+    const tools=make("section","");
+    const th=make("div","section-head");th.append(make("strong","","MISSIONI E STRUMENTI"),make("span","","IL TUO PERCORSO"));tools.append(th);
+    const tg=make("div","support-grid");
+    if(second){second.className="support-card gp2";second.textContent="🏁  SECONDO GP";tg.append(second);}
+    if(exams){exams.className="support-card";tg.append(exams);}
+    if(stats){stats.className="support-card stats";stats.textContent="▥  STATISTICHE";tg.append(stats);}
+    if(review){review.className="support-card review";review.textContent="↻  RIPASSO ERRORI";tg.append(review);}
+    tools.append(tg);root.append(tools);
+    if(footer)root.append(footer);
+  }
+  const oldHome = home;
+  home = function(...args){ oldHome.apply(this,args); decorateHome(); };
+  const oldAsk = ask;
+  ask = function(...args){
+    root.classList.remove("flight-deck","feedback-screen","result-screen");
+    root.classList.add("quiz-screen");
+    oldAsk.apply(this,args);
+    const p=root.querySelector("p");if(p)p.classList.add("quiz-meta");
+    const h=root.querySelector("h2");if(h)h.classList.add("question-panel");
+    [...root.querySelectorAll("button")].forEach(b=>{
+      const t=b.textContent.trim().toUpperCase();
+      if(t==="VERO")b.classList.add("answer-true");
+      else if(t==="FALSO")b.classList.add("answer-false");
+      else b.classList.add("back-button");
+    });
+  };
+  const oldStop = stop;
+  stop = function(...args){oldStop.apply(this,args);root.classList.remove("quiz-screen");root.classList.add("feedback-screen");};
+  const oldDone = done;
+  done = function(...args){oldDone.apply(this,args);root.classList.remove("quiz-screen");root.classList.add("result-screen");};
+  const oldDidattica = didattica;
+  didattica = function(...args){root.classList.remove("flight-deck","quiz-screen");oldDidattica.apply(this,args);};
+  const oldEsami = esami;
+  esami = function(...args){root.classList.remove("flight-deck","quiz-screen");oldEsami.apply(this,args);};
+  home();
+})();
+</script>
