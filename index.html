@@ -357,3 +357,20 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')</script>
+
+<style id="quiz-alex-header-center">
+.flight-deck .deck-top{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;column-gap:12px!important}
+.flight-deck .deck-brand{font-size:13px!important;line-height:1.08!important;letter-spacing:.08em!important;white-space:pre-line!important;flex:0 0 auto!important}
+.flight-deck .deck-actions{display:contents!important}
+.flight-deck .deck-top button.small{grid-column:2!important;justify-self:center!important}
+.flight-deck .countdown{grid-column:3!important;justify-self:end!important}
+@media(max-width:420px){
+ .flight-deck .deck-top{column-gap:6px!important}
+ .flight-deck .deck-brand{font-size:10px!important;letter-spacing:.04em!important}
+ .flight-deck .deck-top button.small{font-size:10px!important;padding:5px 7px!important}
+ .flight-deck .countdown{gap:2px!important;padding:4px!important}
+ .flight-deck .countdown-unit{min-width:19px!important}
+ .flight-deck .countdown-unit b{font-size:11px!important}
+ .flight-deck .countdown-caption{font-size:5px!important;max-width:26px!important}
+}
+</style>
