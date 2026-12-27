@@ -307,6 +307,22 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
       if(review){const go=el("button","dashboard-action","APRI RIPASSO ERRORI");go.onclick=()=>review.click();radar.append(go)}
       mission.after(radar);
     }
+    const radarPanel=root.querySelector(".radar-panel");
+    if(radarPanel&&!root.querySelector(".subject-progress-panel")){
+      const progressData=readProgress(),bySubject=progressData.bySubject||{};
+      const entries=Object.entries(bySubject).sort((a,b)=>(b[1].attempted||0)-(a[1].attempted||0));
+      const panel=el("section","radar-panel subject-progress-panel");
+      const head=el("div","dashboard-title");head.append(el("strong","","STRUMENTI DI PREPARAZIONE"),el("span","","ACCURATEZZA PER MATERIA"));panel.append(head);
+      if(entries.length){
+        entries.forEach(([name,value])=>{
+          const attempted=Number(value.attempted)||0,correct=Number(value.correct)||0,rate=attempted?Math.round(correct/attempted*100):0;
+          const line=el("div","radar-item");line.style.display="block";
+          const topLine=el("div","");topLine.style.display="flex";topLine.style.justifyContent="space-between";topLine.append(el("span","",name),el("b","",rate+"%"));
+          const bar=el("div","mission-progress");bar.style.marginTop="7px";const fill=el("i","");fill.style.width=rate+"%";bar.append(fill);line.append(topLine,bar,el("span",""," "+attempted+" risposte registrate"));panel.append(line);
+        });
+      }else panel.append(el("p","","I progressi per materia appariranno dopo le prime risposte ai quiz."));
+      radarPanel.after(panel);
+    }
     const tools=root.querySelector(".support-grid");
     if(tools&&!tools.querySelector(".maturity-sim")){
       const sim=el("button","support-card maturity-sim","✈ SIMULAZIONE MATURITÀ · 6 ORE");
