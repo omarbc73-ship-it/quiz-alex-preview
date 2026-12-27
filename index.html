@@ -51,7 +51,102 @@ function cab(full){const d=document.createElement("div");d.innerHTML='<svg aria-
 function tema(){document.body.classList.toggle("notte",!!notte)}
 const oh=home;home=function(){oh();tema();const v=a.querySelector("h1").nextElementSibling;v.replaceWith(cab(true));const b=el("button",notte?"☀️":"🌙");b.className="sole";b.setAttribute("aria-label",notte?"Modalità giorno":"Modalità notte");b.onclick=()=>{notte=1-notte;try{localStorage.setItem("notte",notte)}catch(e){}home()};const f=el("footer");[["Come si gioca","Qualifiche GP: 50 domande Vero o Falso in 35 minuti; al 5° errore sei fuori gara. Prove libere e materie: senza limite di errori. Didattica: ripasso con spiegazioni. Esami di Stato: tracce e timer di 6 ore."],["","App di studio per la maturità 2027, non ufficiale. Verifica le risposte sui libri e con i professori."],["","Buon volo, comandante Alex, e in bocca al lupo!"],["","Versione cockpit 6 · 2026"]].forEach(([tt,x])=>{if(tt)el("strong",tt,f);el("p",x,f)})};
 const oa2=ask;ask=function(){oa2();if(i<s.length){a.prepend(cab(false));window.scrollTo(0,0)}};
-home()</script><script src="./progress.js"></script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')</script>
+home()</script><script src="./progress.js"></script>
+<style id="quiz-alex-maturita-dashboard">
+.flight-deck .deck-top{justify-content:space-between;gap:14px}
+.flight-deck .deck-brand{flex:1;min-width:0}
+.flight-deck .deck-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.flight-deck .deck-top button.small{font-size:14px!important;font-weight:850!important;letter-spacing:.04em!important;min-height:48px!important;padding:11px 17px!important;border:1px solid #53d9ee88!important;background:linear-gradient(135deg,#17435a,#10283a)!important;color:#eafaff!important;box-shadow:0 5px 18px #0004}
+.flight-deck .countdown{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #53d9ee55;border-radius:14px;background:#071827;color:#eafaff}
+.flight-deck .countdown-unit{min-width:34px;text-align:center}
+.flight-deck .countdown-unit b{display:block;font-size:19px;line-height:1.05;font-variant-numeric:tabular-nums;color:#75f0bd}
+.flight-deck .countdown-unit span{display:block;font-size:8px;letter-spacing:.1em;color:#9bb0c2}
+.flight-deck .countdown-caption{font-size:9px;line-height:1.2;color:#ffc76b;max-width:65px}
+.flight-deck .mission-panel,.flight-deck .radar-panel{border:1px solid #29445b;border-radius:18px;background:linear-gradient(145deg,#102338,#0b1928);padding:16px;margin:14px 0}
+.flight-deck .dashboard-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.flight-deck .dashboard-title strong{font-size:13px;letter-spacing:.1em;color:#53d9ee}
+.flight-deck .dashboard-title span{font-size:10px;color:#9bb0c2}
+.flight-deck .mission-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #29445b;font-size:13px;color:#edf7ff}
+.flight-deck .mission-row input{width:18px;height:18px;accent-color:#75f0bd;flex:0 0 auto}
+.flight-deck .mission-progress{height:6px;background:#24394b;border-radius:8px;overflow:hidden;margin-top:10px}
+.flight-deck .mission-progress i{display:block;height:100%;background:linear-gradient(90deg,#53d9ee,#75f0bd);width:0;transition:width .2s}
+.flight-deck .radar-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.flight-deck .radar-item{display:flex;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:10px;background:#0a1928;border:1px solid #29445b;font-size:12px}
+.flight-deck .radar-item b{color:#ffc76b}
+.flight-deck .dashboard-action{width:100%;margin-top:12px!important;border:1px solid #53d9ee66!important;background:#15364a!important;color:#eafaff!important;font-size:12px!important}
+.flight-deck .support-grid .sole{width:auto!important;min-height:42px!important;flex:1 1 100%!important;border:1px solid #29445b!important;background:#102338!important}
+@media(max-width:560px){.flight-deck .deck-top{align-items:flex-start}.flight-deck .deck-actions{gap:6px}.flight-deck .countdown{gap:4px;padding:6px}.flight-deck .countdown-unit{min-width:28px}.flight-deck .countdown-unit b{font-size:16px}.flight-deck .countdown-caption{font-size:8px;max-width:48px}.flight-deck .deck-top button.small{font-size:12px!important;padding:9px 11px!important;min-height:42px!important}.flight-deck .radar-list{grid-template-columns:1fr}}
+</style>
+<script id="quiz-alex-maturita-dashboard-js">
+(function(){
+  const root=document.getElementById("a");
+  if(!root||typeof home!=="function")return;
+  const EXAM_DATE=new Date("2027-06-16T08:30:00+02:00");
+  const MISSION_KEY="quizAlexMission2027";
+  const PROGRESS_KEY="quizAlexProgressV1";
+  const tasks=[
+    "Italiano · 45 min: ripasso e produzione scritta",
+    "Storia · 45 min: ripeti un argomento ad alta voce",
+    "Aeronautica · 60 min: quiz e correzione degli errori"
+  ];
+  let countdownTimer=null;
+  function readProgress(){try{return JSON.parse(localStorage.getItem(PROGRESS_KEY)||"{}")}catch(e){return {}}}
+  function readMission(){try{const v=JSON.parse(localStorage.getItem(MISSION_KEY)||"{}");return v.date===new Date().toLocaleDateString("sv-SE")?v.done||[]:[]}catch(e){return []}}
+  function saveMission(done){try{localStorage.setItem(MISSION_KEY,JSON.stringify({date:new Date().toLocaleDateString("sv-SE"),done:done}))}catch(e){}}
+  function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+  function addDashboard(){
+    if(!root.classList.contains("flight-deck"))return;
+    const top=root.querySelector(".deck-top");
+    const did=top&&[...top.querySelectorAll("button")].find(b=>b.textContent.includes("DIDATTICA"));
+    const theme=top&&top.querySelector(".sole");
+    if(top){
+      const actions=el("div","deck-actions");
+      if(did){did.textContent="📘 DIDATTICA";actions.append(did)}
+      const timer=el("div","countdown");
+      timer.setAttribute("aria-label","Tempo rimanente alla maturità 2027");
+      timer.innerHTML='<div class="countdown-caption">ESAME<br>16 GIU 2027*</div><div class="countdown-unit"><b data-days>---</b><span>GIORNI</span></div><div class="countdown-unit"><b data-hours>--</b><span>ORE</span></div><div class="countdown-unit"><b data-minutes>--</b><span>MIN</span></div>';
+      actions.append(timer);top.append(actions);
+      if(theme){const tools=root.querySelector(".support-grid");if(tools){theme.textContent="☼ / ☾  TEMA";theme.classList.add("support-card");tools.append(theme)}}
+      const update=()=>{const left=Math.max(0,EXAM_DATE.getTime()-Date.now());const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000);const a=timer.querySelector("[data-days]"),b=timer.querySelector("[data-hours]"),c=timer.querySelector("[data-minutes]");if(a){a.textContent=String(d);b.textContent=String(h).padStart(2,"0");c.textContent=String(m).padStart(2,"0")}};
+      if(countdownTimer)clearInterval(countdownTimer);update();countdownTimer=setInterval(update,10000);
+    }
+    const hero=root.querySelector(".hero-panel");
+    if(hero&&!root.querySelector(".mission-panel")){
+      const panel=el("section","mission-panel");
+      const heading=el("div","dashboard-title");heading.append(el("strong","","MISSIONE DI OGGI"),el("span","","OBIETTIVO 2 H 30 MIN"));panel.append(heading);
+      const checks=readMission();
+      tasks.forEach((label,index)=>{const row=el("label","mission-row");const input=el("input");input.type="checkbox";input.checked=checks.includes(index);input.addEventListener("change",()=>{const next=readMission().filter(x=>x!==index);if(input.checked)next.push(index);saveMission(next);refresh()});row.append(input,el("span","",label));panel.append(row)});
+      const progress=el("div","mission-progress");progress.append(el("i"));panel.append(progress);
+      const status=el("div","dashboard-title");status.style.marginTop="9px";status.append(el("span","mission-status","0 di 3 completate"),el("span","",""));panel.append(status);
+      hero.after(panel);
+      function refresh(){const n=panel.querySelectorAll("input:checked").length;panel.querySelector(".mission-progress i").style.width=(n/3*100)+"%";panel.querySelector(".mission-status").textContent=n+" di 3 completate"}
+      refresh();
+    }
+    const mission=root.querySelector(".mission-panel");
+    if(mission&&!root.querySelector(".radar-panel")){
+      const radar=el("section","radar-panel");
+      const head=el("div","dashboard-title");head.append(el("strong","","RADAR DELLE LACUNE"),el("span","","ERRORI DA RIPASSARE"));radar.append(head);
+      const data=readProgress(),items=Array.isArray(data.review)?data.review:[];
+      const counts={};items.forEach(x=>{const name=String(x.subject||"Altra materia");counts[name]=(counts[name]||0)+(Number(x.count)||1)});
+      const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,4);
+      if(sorted.length){const list=el("div","radar-list");sorted.forEach(([name,count])=>{const item=el("div","radar-item");item.append(el("span","",name),el("b","",count+" errori"));list.append(item)});radar.append(list)}
+      else radar.append(el("p","","Nessun errore registrato: continua con le prove per attivare il radar."));
+      const review=[...root.querySelectorAll("button")].find(b=>b.textContent.toLowerCase().includes("ripasso errori"));
+      if(review){const go=el("button","dashboard-action","APRI RIPASSO ERRORI");go.onclick=()=>review.click();radar.append(go)}
+      mission.after(radar);
+    }
+    const tools=root.querySelector(".support-grid");
+    if(tools&&!tools.querySelector(".maturity-sim")){
+      const sim=el("button","support-card maturity-sim","✈ SIMULAZIONE MATURITÀ · 6 ORE");
+      sim.onclick=()=>{if(typeof esami==="function")esami()};
+      tools.prepend(sim);
+    }
+  }
+  const previousHome=home;
+  home=function(){previousHome.apply(this,arguments);addDashboard()};
+  home();
+})();
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')</script>
 <style id="quiz-alex-flightdeck-v2">
 :root{color-scheme:dark;--bg:#07111d;--panel:#101f30;--panel2:#15283a;--line:#29445b;--cyan:#53d9ee;--mint:#75f0bd;--amber:#ffc76b;--ink:#edf7ff;--muted:#9bb0c2}
 html,body{min-height:100%;background:#07111d!important;color:var(--ink)!important}
