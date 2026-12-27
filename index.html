@@ -278,7 +278,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
       timer.setAttribute("aria-label","Tempo rimanente alla maturità 2027");
       timer.innerHTML='<div class="countdown-caption">ESAME<br>16 GIU 2027*</div><div class="countdown-unit"><b data-days>---</b><span>GIORNI</span></div><div class="countdown-unit"><b data-hours>--</b><span>ORE</span></div><div class="countdown-unit"><b data-minutes>--</b><span>MIN</span></div>';
       actions.append(timer);top.append(actions);
-      if(theme){const tools=root.querySelector(".support-grid");if(tools){theme.textContent="☼ / ☾  TEMA";theme.classList.add("support-card");tools.append(theme)}}
+      if(theme){theme.textContent="☼ / ☾ TEMA";theme.classList.add("small");theme.setAttribute("aria-label","Cambia tema chiaro o scuro");actions.append(theme)}
       const update=()=>{const left=Math.max(0,EXAM_DATE.getTime()-Date.now());const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000);const a=timer.querySelector("[data-days]"),b=timer.querySelector("[data-hours]"),c=timer.querySelector("[data-minutes]");if(a){a.textContent=String(d);b.textContent=String(h).padStart(2,"0");c.textContent=String(m).padStart(2,"0")}};
       if(countdownTimer)clearInterval(countdownTimer);update();countdownTimer=setInterval(update,10000);
     }
