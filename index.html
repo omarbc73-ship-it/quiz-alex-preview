@@ -161,7 +161,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
     const footer = nodes.find(n => n.tagName === "FOOTER");
     root.replaceChildren();
     const top = make("div","deck-top");
-    const brand = make("div","deck-brand","ALEX\\nFLIGHT\\nTRAINING"); top.append(brand);
+    const brand = make("div","deck-brand","ALEX\nFLIGHT\nTRAINING"); top.append(brand);
     if (did) { did.textContent = "📘 DIDATTICA"; top.append(did); }
     root.append(top);
     const hero = make("section","hero-panel");
