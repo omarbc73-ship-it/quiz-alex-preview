@@ -128,6 +128,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
  .flight-deck .subject-card{min-height:84px!important;padding:12px 10px!important;font-size:13px!important}
  .quiz-screen .answer-true,.quiz-screen .answer-false{width:100%!important;margin:8px 0!important}
 }
+ .flight-deck .deck-top .sole{position:static!important;top:auto!important;right:auto!important;flex:0 0 42px!important;width:42px!important;height:42px!important;margin:0!important;}
 </style>
 <script id="quiz-alex-flightdeck-v2-js">
 (() => {
@@ -161,6 +162,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
     const top = make("div","deck-top");
     top.append(make("div","deck-brand","ALEX FLIGHT TRAINING"));
     if (did) { did.textContent = "📘 DIDATTICA"; top.append(did); }
+    if (themeToggle) top.append(themeToggle);
     root.append(top);
     const hero = make("section","hero-panel");
     hero.append(make("div","hero-kicker","FLIGHT DECK  ·  MATURITÀ 2027"));
@@ -193,7 +195,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
     if(review){review.className="support-card review";review.textContent="↻  RIPASSO ERRORI";tg.append(review);}
     tools.append(tg);root.append(tools);
     if(footer)root.append(footer);
-    if(themeToggle)root.append(themeToggle);
   }
   const oldHome = home;
   home = function(...args){ oldHome.apply(this,args); decorateHome(); };
