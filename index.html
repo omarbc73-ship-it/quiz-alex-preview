@@ -144,6 +144,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
     root.classList.add("flight-deck");
     const nodes = [...root.children];
     const buttons = nodes.filter(n => n.tagName === "BUTTON");
+    const themeToggle = buttons.find(b => b.classList.contains("sole"));
     const did = buttons.find(b => b.textContent.includes("DIDATTICA"));
     const qualify = buttons.find(b => b.textContent.toLowerCase().includes("qualifiche"));
     const practice = buttons.find(b => b.textContent.toLowerCase().includes("prove libere"));
@@ -151,7 +152,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
     const exams = buttons.find(b => b.textContent.toLowerCase().includes("esami di stato"));
     const stats = buttons.find(b => b.textContent.toLowerCase().includes("statistiche"));
     const review = buttons.find(b => b.textContent.toLowerCase().includes("ripasso errori"));
-    const used = new Set([did,qualify,practice,second,exams,stats,review].filter(Boolean));
+    const used = new Set([themeToggle,did,qualify,practice,second,exams,stats,review].filter(Boolean));
     const subjects = buttons.filter(b => !used.has(b));
     const title = nodes.find(n => n.tagName === "H1");
     const art = title && title.nextElementSibling;
@@ -192,6 +193,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
     if(review){review.className="support-card review";review.textContent="↻  RIPASSO ERRORI";tg.append(review);}
     tools.append(tg);root.append(tools);
     if(footer)root.append(footer);
+    if(themeToggle)root.append(themeToggle);
   }
   const oldHome = home;
   home = function(...args){ oldHome.apply(this,args); decorateHome(); };
